@@ -7,6 +7,8 @@ Required:
 Optional:
     - region
     - tags
+    - timeouts (block):
+        - create (optional)
 EOT
 
   type = map(object({
@@ -14,6 +16,9 @@ EOT
     instance_platform          = string
     region                     = optional(string)
     tags                       = optional(map(string))
+    timeouts = optional(object({
+      create = optional(string)
+    }))
   }))
 }
 

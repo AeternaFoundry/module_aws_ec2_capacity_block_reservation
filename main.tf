@@ -5,5 +5,12 @@ resource "aws_ec2_capacity_block_reservation" "ec2_capacity_block_reservations" 
   instance_platform          = each.value.instance_platform
   region                     = each.value.region
   tags                       = each.value.tags
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+    }
+  }
 }
 
